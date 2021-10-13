@@ -73,4 +73,3 @@ WHERE
 	AND TABLE_NAME LIKE '%ACCOUNTS%' -- 执行delete操作的原表名
 	AND COMMENTS LIKE '%2021-10-09%' -- 执行delete操作的时间
 ```
-
