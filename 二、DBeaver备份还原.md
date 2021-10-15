@@ -76,6 +76,17 @@
 
   ![oracle6](https://images.gitee.com/uploads/images/2021/1009/115049_8c7bd47d_2225904.png "image-20211009114335606.png")
 
+FAQ: 如果出现java.io.StreamCorruptedException: invalid stream header: 00000000这种报错,
+     极有可能是备份文件前面数据为空，但是输入流仍然读取了数据。可以使用下面代码来读取备份文件进行测试:
+
+```java
+        byte[] bytes=new byte[1024*1024*100]; //读取前100M
+        File file =new File("C:\\Users\\surive\\Desktop\\test.edb");
+        InputStream inputStream=new BufferedInputStream(new FileInputStream(file),100000);
+        inputStream.read(bytes);
+        System.out.println(new String(bytes));
+```
+
 ## 3. DM 数据库备份还原
 
 > Oscar、DM、瀚高、人大金仓备份还原方式大致相同，此处只演示DM的备份还原
